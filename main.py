@@ -130,10 +130,14 @@ def main(argv):
         return 0
 
     out_dir = resolve_output_dir()
-    os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8") as handle:
-        handle.write(text)
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        with open(out_path, "w", encoding="utf-8") as handle:
+            handle.write(text)
+    except OSError as exc:
+        print("cannot write %s: %s" % (out_path, exc), file=sys.stderr)
+        return 1
     print("wrote %s (%d characters)" % (out_path, len(text)))
     return 0
 
